@@ -32,37 +32,96 @@ function PhotoGallery({ photos = [], className = '' }) {
   );
 }
 
+
+
 function Fashion3DGallery({ shoots = [], onSelectShoot }) {
   const [activePhoto, setActivePhoto] = useState(0);
   const stageRef = useRef(null);
   const wheelLocked = useRef(false);
   const wheelTimer = useRef(null);
+  const touchStartY = useRef(0);
+  const touchMoved = useRef(false);
+  const suppressClick = useRef(false);
 
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || shoots.length < 2) return;
 
-    const handleWheel = (event) => {
-      event.preventDefault();
-      if (wheelLocked.current || Math.abs(event.deltaY) < 8) return;
+    const moveCard = (direction) => {
+      if (wheelLocked.current) return;
 
       wheelLocked.current = true;
+
       setActivePhoto((current) =>
-        event.deltaY > 0
+        direction > 0
           ? (current + 1) % shoots.length
           : (current - 1 + shoots.length) % shoots.length
       );
 
+      clearTimeout(wheelTimer.current);
       wheelTimer.current = window.setTimeout(() => {
         wheelLocked.current = false;
-      }, 1000);
+      }, 850);
+    };
+
+    const handleWheel = (event) => {
+      if (Math.abs(event.deltaY) < 8) return;
+
+      event.preventDefault();
+      moveCard(event.deltaY > 0 ? 1 : -1);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+
+      touchStartY.current = event.touches[0].clientY;
+      touchMoved.current = false;
+    };
+
+    const handleTouchMove = (event) => {
+      if (event.touches.length !== 1) return;
+
+      const difference =
+        touchStartY.current - event.touches[0].clientY;
+
+      if (Math.abs(difference) > 10) {
+        touchMoved.current = true;
+        event.preventDefault();
+      }
+    };
+
+    const handleTouchEnd = (event) => {
+      if (!touchMoved.current || !event.changedTouches.length) return;
+
+      const endY = event.changedTouches[0].clientY;
+      const difference = touchStartY.current - endY;
+
+      if (Math.abs(difference) > 45) {
+        suppressClick.current = true;
+        moveCard(difference > 0 ? 1 : -1);
+
+        window.setTimeout(() => {
+          suppressClick.current = false;
+        }, 400);
+      }
+
+      touchMoved.current = false;
     };
 
     stage.addEventListener('wheel', handleWheel, { passive: false });
+    stage.addEventListener('touchstart', handleTouchStart, { passive: true });
+    stage.addEventListener('touchmove', handleTouchMove, { passive: false });
+    stage.addEventListener('touchend', handleTouchEnd);
+    stage.addEventListener('touchcancel', handleTouchEnd);
 
     return () => {
       stage.removeEventListener('wheel', handleWheel);
-      window.clearTimeout(wheelTimer.current);
+      stage.removeEventListener('touchstart', handleTouchStart);
+      stage.removeEventListener('touchmove', handleTouchMove);
+      stage.removeEventListener('touchend', handleTouchEnd);
+      stage.removeEventListener('touchcancel', handleTouchEnd);
+
+      clearTimeout(wheelTimer.current);
       wheelLocked.current = false;
     };
   }, [shoots.length]);
@@ -99,8 +158,13 @@ function Fashion3DGallery({ shoots = [], onSelectShoot }) {
               key={shoot.id}
               className={`fashion-3d-card ${isActive ? 'is-active' : ''}`}
               onClick={() => {
-                if (isActive) onSelectShoot(shoot);
-                else setActivePhoto(index);
+                if (suppressClick.current) return;
+
+                if (isActive) {
+                  onSelectShoot(shoot);
+                } else {
+                  setActivePhoto(index);
+                }
               }}
               initial={false}
               animate={{
@@ -110,7 +174,10 @@ function Fashion3DGallery({ shoots = [], onSelectShoot }) {
                 z: isActive ? 50 : -distance * 60,
                 opacity: distance > 2 ? 0 : 1,
               }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.9,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               style={{
                 zIndex: 20 - distance,
                 pointerEvents: distance > 2 ? 'none' : 'auto',
@@ -124,6 +191,7 @@ function Fashion3DGallery({ shoots = [], onSelectShoot }) {
                 loading="lazy"
                 draggable={false}
               />
+
               <span className="fashion-3d-card-number">
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -133,7 +201,7 @@ function Fashion3DGallery({ shoots = [], onSelectShoot }) {
       </div>
 
       <p className="fashion-3d-open-hint">
-        SCROLL TO EXPLORE · CLICK TO VIEW COLLECTION
+        SCROLL OR SWIPE TO EXPLORE · TAP TO VIEW COLLECTION
       </p>
     </section>
   );

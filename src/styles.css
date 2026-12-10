@@ -3643,15 +3643,14 @@ html:not(.dark) .photo-trail-grid {
   font-size: 13px;
 }
 
+
 .fashion-3d-stage {
-  position: relative;
-  width: 100%;
-  max-width: 1100px;
-  height: 510px;
-  margin: 0 auto;
-  perspective: 1400px;
-  transform-style: preserve-3d;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
+
 
 .fashion-3d-card {
   position: absolute;
