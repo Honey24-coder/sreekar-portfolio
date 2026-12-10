@@ -93,7 +93,85 @@ export const projects = [
   })),
 },
 
+  {
+    id: 'model-shoots',
+    number: '07',
+    title: 'MODEL & FASHION',
+    type: 'PHOTOGRAPHY',
+    year: '2025–2026',
+    category: 'FASHION PHOTOGRAPHY',
+    layout: 'fashion-3d',
+    image: '/images/photography/fashion/cover.jpg',
+    description:
+      'An exploration of style, personality, composition and visual expression.',
+    
+shoots: [
+  {
+    id: 'shoot-01',
+    title: 'MODEL 01',
+    category: 'FASHION EDITORIAL',
+    cover: '/images/photography/fashion/shoots/shoot-01/cover.jpg',
+    photos: [
+      '/images/photography/fashion/shoots/shoot-01/photo-01.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-02.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-03.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-04.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-05.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-06.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-07.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-08.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-09.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-10.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-11.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-12.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-13.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-14.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-15.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-16.jpg',
+      '/images/photography/fashion/shoots/shoot-01/photo-17.jpg',
+     
+
+    ],
+  },
+  {
+    id: 'shoot-02',
+    title: 'MODEL 02',
+    category: 'FASHION EDITORIAL',
+    cover: '/images/photography/fashion/shoots/shoot-02/cover.jpg',
+    photos: [
+      
+    ],
+  },
+  {
+    id: 'shoot-03',
+    title: 'MODEL 03',
+    category: 'FASHION EDITORIAL',
+    cover: '/images/photography/fashion/shoots/shoot-03/cover.jpg',
+    photos: [
+      '/images/photography/fashion/shoots/shoot-03/photo-01.jpg',
+      '/images/photography/fashion/shoots/shoot-03/photo-02.jpg',
+      '/images/photography/fashion/shoots/shoot-03/photo-03.jpg',
+      '/images/photography/fashion/shoots/shoot-03/photo-04.jpg',
+    ],
+  },
+  {
+    id: 'shoot-04',
+    title: 'MODEL 04',
+    category: 'FASHION EDITORIAL',
+    cover: '/images/photography/fashion/shoots/shoot-04/cover.jpg',
+    photos: [
+      '/images/photography/fashion/shoots/shoot-04/photo-01.jpg',
+      '/images/photography/fashion/shoots/shoot-04/photo-02.jpg',
+      '/images/photography/fashion/shoots/shoot-04/photo-03.jpg',
+      '/images/photography/fashion/shoots/shoot-04/photo-04.jpg',
+    ],
+  },
   
+],
+
+   
+    videos: []
+  },
   {
     id: 'wish',
     number: '03',
@@ -102,80 +180,57 @@ export const projects = [
     year: '2025',
     category: 'EVENT COVERAGE',
     layout: 'event-story',
-    image: '/images/events/wish/cover.jpg',
+    image: '/images/events/WISH/cover.jpg',
     description:
       'A visual collection of event moments, people and experiences.',
     photos: [
-      '/images/events/wish/photo-01.jpg',
-      '/images/events/wish/photo-02.jpg',
-      '/images/events/wish/photo-03.jpg'
+      '/images/events/WISH/photo-01.jpg',
+      '/images/events/WISH/photo-02.jpg',
+      '/images/events/WISH/photo-03.jpg',
+      '/images/events/WISH/photo-04.jpg',
+      '/images/events/WISH/photo-05.jpg',
+      '/images/events/WISH/photo-06.jpg',
+      '/images/events/WISH/photo-07.jpg',
+      '/images/events/WISH/photo-08.jpg',
+      '/images/events/WISH/photo-09.jpg',
+      '/images/events/WISH/photo-10.jpg',
+      '/images/events/WISH/photo-11.jpg',
+      '/images/events/WISH/photo-12.jpg',
+      '/images/events/WISH/photo-13.jpg',
+      '/images/events/WISH/photo-14.jpg',
+      '/images/events/WISH/photo-15.jpg',
+      '/images/events/WISH/photo-16.jpg'
+      
     ],
-    reels: [
-      {
-        title: 'WISH Highlights',
-        src: '/videos/wish/reel-01.mp4',
-        thumbnail: '/images/events/wish/reel-cover.jpg'
-      }
-    ],
-    videos: []
+   
   },
 
   {
     id: 'raghu-dixit',
     number: '04',
-    title: 'RAGHU DIXIT LIVE',
+    title: 'Raghu Dixit',
     type: 'FILM',
     year: '2025',
     category: 'LIVE PERFORMANCE',
     layout: 'concert',
-    image: '/images/events/performances/raghu-dixit-cover.jpg',
+    image: '/images/events/Raghu Dixit/cover.jpg',
     description:
       'The energy, music and atmosphere of a live Raghu Dixit performance.',
     photos: [
-      '/images/events/performances/raghu-dixit/photo-01.jpg',
-      '/images/events/performances/raghu-dixit/photo-02.jpg',
-      '/images/events/performances/raghu-dixit/photo-03.jpg'
+      '/images/events/Raghu Dixit/photo-01.jpg',
+      '/images/events/Raghu Dixit/photo-02.jpg',
+      '/images/events/Raghu Dixit/photo-03.jpg',
+      '/images/events/Raghu Dixit/photo-04.jpg',
+      '/images/events/Raghu Dixit/photo-05.jpg',
+      '/images/events/Raghu Dixit/photo-06.jpg',
+      '/images/events/Raghu Dixit/photo-07.jpg',
+      '/images/events/Raghu Dixit/photo-08.jpg',
+     
     ],
-    reels: [
-      {
-        title: 'Live Performance Reel',
-        src: '/videos/performances/raghu-dixit-reel.mp4',
-        thumbnail: '/images/events/performances/raghu-dixit-reel-cover.jpg'
-      }
-    ],
-    videos: [
-      {
-        title: 'Live Performance Film',
-        src: '/videos/performances/raghu-dixit-film.mp4',
-        thumbnail: '/images/events/performances/raghu-dixit-video-cover.jpg'
-      }
-    ]
+   
   },
 
-  {
-    id: 'dj-fiktitious',
-    number: '05',
-    title: 'DJ FIKTITIOUS',
-    type: 'FILM',
-    year: '2025',
-    category: 'LIVE PERFORMANCE',
-    layout: 'concert',
-    image: '/images/events/performances/dj-fiktitious-cover.jpg',
-    description:
-      'Lights, music and the atmosphere of a live DJ performance.',
-    photos: [
-      '/images/events/performances/dj-fiktitious/photo-01.jpg',
-      '/images/events/performances/dj-fiktitious/photo-02.jpg'
-    ],
-    reels: [
-      {
-        title: 'Performance Highlights',
-        src: '/videos/performances/dj-fiktitious-reel.mp4',
-        thumbnail: '/images/events/performances/dj-fiktitious-reel-cover.jpg'
-      }
-    ],
-    videos: []
-  },
+ 
 
   {
     id: 'portraits',
@@ -192,43 +247,11 @@ export const projects = [
       '/images/photography/portraits/photo-01.jpg',
       '/images/photography/portraits/photo-02.jpg',
       '/images/photography/portraits/photo-03.jpg',
-      '/images/photography/portraits/photo-04.jpg'
-    ],
-    reels: [
-  {
-    title: 'Portrait Film 01',
-    src: '/videos/portraits/portrait-01.mp4',
-    thumbnail: '/images/photography/portraits/reel-cover-01.jpg'
-  },
-  {
-    title: 'Behind The Scenes',
-    src: '/videos/portraits/portrait-02.mp4',
-    thumbnail: '/images/photography/portraits/reel-cover-02.jpg'
-  },
-  {
-    title: 'Portrait Film 02',
-    src: '/videos/portraits/portrait-03.mp4',
-    thumbnail: '/images/photography/portraits/reel-cover-03.jpg'
-  }
-],
-    videos: []
-  },
-
-  {
-    id: 'model-shoots',
-    number: '07',
-    title: 'MODEL & FASHION',
-    type: 'PHOTOGRAPHY',
-    year: '2025–2026',
-    category: 'FASHION PHOTOGRAPHY',
-    layout: 'editorial',
-    image: '/images/photography/fashion/cover.jpg',
-    description:
-      'An exploration of style, personality, composition and visual expression.',
-    photos: [
-      '/images/photography/fashion/photo-01.jpg',
-      '/images/photography/fashion/photo-02.jpg',
-      '/images/photography/fashion/photo-03.jpg'
+      '/images/photography/portraits/photo-04.jpg',
+      '/images/photography/portraits/photo-05.jpg',
+      '/images/photography/portraits/photo-06.jpg',
+      '/images/photography/portraits/photo-07.jpg',
+      '/images/photography/portraits/photo-08.jpg',
     ],
     reels: [
   {
@@ -250,25 +273,7 @@ export const projects = [
     videos: []
   },
 
-  {
-    id: 'nature',
-    number: '08',
-    title: 'OUTSIDE THE FRAME',
-    type: 'PHOTOGRAPHY',
-    year: '2025–2026',
-    category: 'NATURE & LIFESTYLE',
-    layout: 'visual-journal',
-    image: '/images/photography/nature/cover.jpg',
-    description:
-      'A personal visual journal of nature, landscapes and everyday moments.',
-    photos: [
-      '/images/photography/nature/photo-01.jpg',
-      '/images/photography/nature/photo-02.jpg',
-      '/images/photography/nature/photo-03.jpg'
-    ],
-    reels: [],
-    videos: []
-  },
+  
   
   
 

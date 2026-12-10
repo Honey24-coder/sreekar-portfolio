@@ -1,0 +1,360 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 55px 6%;
+  background: #101010;
+  color: #f4f0e9;
+  font-family: Arial, sans-serif;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #333;
+}
+
+.admin-mark,
+.admin-eyebrow {
+  color: #c5a675;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.admin-header h1 {
+  margin: 15px 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 400;
+}
+
+.admin-dashboard em,
+.admin-login em,
+.admin-edit-card em {
+  color: #c5a675;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-dashboard button,
+.admin-edit-card button,
+.admin-login-card button {
+  border: 1px solid #c5a675;
+  background: #c5a675;
+  color: #111;
+  padding: 14px 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.admin-dashboard button:hover,
+.admin-login-card button:hover {
+  background: #e0c69b;
+}
+
+.admin-dashboard button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.admin-header-actions a {
+  color: #d5c7ac;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 35px 0 60px;
+}
+
+.admin-stats div {
+  padding: 25px;
+  border: 1px solid #333;
+  background: #181818;
+}
+
+.admin-stats span,
+.admin-stats strong {
+  display: block;
+}
+
+.admin-stats span {
+  color: #b8aa94;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.admin-stats strong {
+  margin-top: 15px;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.admin-section {
+  padding: 45px 0;
+  border-top: 1px solid #333;
+}
+
+.admin-section h2,
+.admin-edit-card h2 {
+  margin: 12px 0 30px;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 45px);
+  font-weight: 400;
+}
+
+.admin-upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: 760px;
+}
+
+.admin-dashboard label,
+.admin-edit-card label {
+  margin-top: 12px;
+  color: #c5b99f;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.admin-dashboard input,
+.admin-dashboard select,
+.admin-dashboard textarea,
+.admin-edit-card input,
+.admin-edit-card textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #393939;
+  border-radius: 0;
+  outline: none;
+  background: #1c1c1c;
+  color: #fff;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.admin-dashboard input:focus,
+.admin-dashboard select:focus,
+.admin-dashboard textarea:focus {
+  border-color: #c5a675;
+}
+
+.admin-dashboard input[type="file"] {
+  padding: 12px;
+}
+
+.admin-file-count {
+  color: #c5a675;
+  font-size: 12px;
+}
+
+.admin-error {
+  padding: 13px;
+  background: #421f1f;
+  color: #ffb3a8;
+}
+
+.admin-success {
+  padding: 13px;
+  background: #1d3829;
+  color: #b7edc7;
+}
+
+.admin-model-grid,
+.admin-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.admin-model-card,
+.admin-media-card {
+  overflow: hidden;
+  border: 1px solid #333;
+  background: #191919;
+}
+
+.admin-model-card img,
+.admin-media-card img,
+.admin-media-card video {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #080808;
+}
+
+.admin-model-card > div,
+.admin-media-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.admin-model-card strong,
+.admin-media-info strong {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.admin-model-card p,
+.admin-media-info p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-model-card span,
+.admin-media-info span {
+  color: #c5a675;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.admin-media-info > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.admin-media-info button,
+.admin-model-card button {
+  padding: 9px 11px;
+  font-size: 9px;
+}
+
+.admin-empty {
+  padding: 30px 0;
+  color: #aaa;
+}
+
+.admin-login {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 20px;
+  background: #101010;
+  color: #f4f0e9;
+}
+
+.admin-login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: min(420px, 100%);
+  padding: 40px;
+  border: 1px solid #383838;
+  box-sizing: border-box;
+}
+
+.admin-login-card h1 {
+  margin: 0 0 20px;
+  font-family: Georgia, serif;
+  font-size: 55px;
+  font-weight: 400;
+}
+
+.admin-login-card label {
+  font-size: 12px;
+  color: #c5a675;
+}
+
+.admin-login-card input {
+  padding: 15px;
+  border: 1px solid #444;
+  background: #1c1c1c;
+  color: white;
+}
+
+.admin-back {
+  margin-top: 15px;
+  color: #c5a675;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.admin-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #101010;
+  color: #c5a675;
+  letter-spacing: 3px;
+}
+
+.admin-edit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #000c;
+}
+
+.admin-edit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(500px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid #555;
+  background: #151515;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .admin-dashboard {
+    padding: 30px 5%;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .admin-model-grid,
+  .admin-media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-model-card img,
+  .admin-media-card img,
+  .admin-media-card video {
+    height: 170px;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-model-grid,
+  .admin-media-grid {
+    grid-template-columns: 1fr;
+  }
+}

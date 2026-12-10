@@ -9,29 +9,45 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { projects } from '../data';
+import { supabase } from '../lib/supabase';
 import './ReelsSection.css';
 
-// Collect reels from all projects and events
-const reels = projects.flatMap((project) => {
-  const projectReels = (project.reels || []).map((reel) => ({
-    ...reel,
-    projectTitle: project.title,
-  }));
 
-  const eventReels = (project.events || []).flatMap((event) =>
-    (event.reels || []).map((reel) => ({
-      ...reel,
-      projectTitle: project.title,
-      eventTitle: event.title,
-    }))
-  );
 
-  return [...projectReels, ...eventReels];
-});
 
 export default function ReelsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [reels, setReels] = useState([]);
+
+useEffect(() => {
+  const loadReels = async () => {
+    const { data, error } = await supabase
+      .from('homepage_reels')
+      .select('*')
+      .eq('is_published', true)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Could not load homepage reels:', error);
+      return;
+    }
+
+    const bucket = 'portfolio-media';
+
+    setReels(
+      (data || []).map((reel) => ({
+        ...reel,
+        src: supabase.storage.from(bucket).getPublicUrl(reel.storage_path).data.publicUrl,
+        thumbnail: reel.thumbnail_path
+          ? supabase.storage.from(bucket).getPublicUrl(reel.thumbnail_path).data.publicUrl
+          : '',
+        projectTitle: 'FEATURED REELS',
+      }))
+    );
+  };
+
+  loadReels();
+}, []);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isDragging, setIsDragging] = useState(false);

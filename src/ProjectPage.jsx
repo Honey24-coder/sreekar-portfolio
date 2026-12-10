@@ -1,8 +1,8 @@
 
 import PhotoTrail from './components/PhotoTrail';
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 function PhotoGallery({ photos = [], className = '' }) {
   if (!photos.length) return null;
@@ -29,6 +29,113 @@ function PhotoGallery({ photos = [], className = '' }) {
         </motion.figure>
       ))}
     </div>
+  );
+}
+
+function Fashion3DGallery({ shoots = [], onSelectShoot }) {
+  const [activePhoto, setActivePhoto] = useState(0);
+  const stageRef = useRef(null);
+  const wheelLocked = useRef(false);
+  const wheelTimer = useRef(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || shoots.length < 2) return;
+
+    const handleWheel = (event) => {
+      event.preventDefault();
+      if (wheelLocked.current || Math.abs(event.deltaY) < 8) return;
+
+      wheelLocked.current = true;
+      setActivePhoto((current) =>
+        event.deltaY > 0
+          ? (current + 1) % shoots.length
+          : (current - 1 + shoots.length) % shoots.length
+      );
+
+      wheelTimer.current = window.setTimeout(() => {
+        wheelLocked.current = false;
+      }, 1000);
+    };
+
+    stage.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      stage.removeEventListener('wheel', handleWheel);
+      window.clearTimeout(wheelTimer.current);
+      wheelLocked.current = false;
+    };
+  }, [shoots.length]);
+
+  if (!shoots.length) return null;
+
+  const getOffset = (index) => {
+    const total = shoots.length;
+    let offset = index - activePhoto;
+
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+
+    return offset;
+  };
+
+  return (
+    <section className="fashion-3d-gallery">
+      <div className="fashion-3d-heading">
+        <p className="eyebrow">MODEL & FASHION / VISUAL ARCHIVE</p>
+        <h2>Beyond the frame<span>.</span></h2>
+        <p>Select a model to explore their complete collection.</p>
+      </div>
+
+      <div ref={stageRef} className="fashion-3d-stage">
+        {shoots.map((shoot, index) => {
+          const offset = getOffset(index);
+          const isActive = offset === 0;
+          const distance = Math.abs(offset);
+
+          return (
+            <motion.button
+              type="button"
+              key={shoot.id}
+              className={`fashion-3d-card ${isActive ? 'is-active' : ''}`}
+              onClick={() => {
+                if (isActive) onSelectShoot(shoot);
+                else setActivePhoto(index);
+              }}
+              initial={false}
+              animate={{
+                x: `${offset * 72}%`,
+                scale: isActive ? 1 : Math.max(0.72, 0.88 - distance * 0.06),
+                rotateY: offset * -18,
+                z: isActive ? 50 : -distance * 60,
+                opacity: distance > 2 ? 0 : 1,
+              }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                zIndex: 20 - distance,
+                pointerEvents: distance > 2 ? 'none' : 'auto',
+                willChange: 'transform',
+              }}
+              aria-label={`Open ${shoot.title} gallery`}
+            >
+              <img
+                src={shoot.cover}
+                alt={shoot.title}
+                loading="lazy"
+                draggable={false}
+              />
+              <span className="fashion-3d-card-number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      <p className="fashion-3d-open-hint">
+        SCROLL TO EXPLORE · CLICK TO VIEW COLLECTION
+      </p>
+    </section>
   );
 }
 
@@ -211,6 +318,7 @@ function CollegeEventsLayout({ project }) {
 
 function SmallEventGallery({ event, index }) {
   const [activePhoto, setActivePhoto] = useState(0);
+  
 
   const photos = event.photos || [];
 
@@ -278,47 +386,208 @@ function SmallEventsLayout({ project }) {
   );
 }
 
+function FashionShootPage({ shoot, onBack }) {
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+
+  if (!shoot) return null;
+
+  return (
+    <motion.section
+      className="fashion-shoot-page"
+      initial={{ opacity: 0, y: 25 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 25 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="fashion-shoot-topbar">
+        <button
+          type="button"
+          className="fashion-shoot-back"
+          onClick={onBack}
+        >
+          <ArrowLeft size={18} />
+          <span>BACK TO MODEL COLLECTION</span>
+        </button>
+
+        <span className="fashion-shoot-label">
+          FASHION / {shoot.id.toUpperCase()}
+        </span>
+      </div>
+
+      <header className="fashion-shoot-hero">
+        <p className="eyebrow">{shoot.category}</p>
+        <h1>{shoot.title}<span>.</span></h1>
+        <p> A visual story told through style, character and light.</p>
+      </header>
+
+      <div className="fashion-shoot-grid">
+        {shoot.photos.map((photo, index) => (
+          <motion.button
+            type="button"
+            className="fashion-shoot-photo"
+            key={photo}
+            onClick={() => setSelectedPhoto(index)}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.3 }}
+          >
+            <img
+              src={photo}
+              alt={`${shoot.title} photograph ${index + 1}`}
+              loading="lazy"
+            />
+            <span>{String(index + 1).padStart(2, '0')}</span>
+          </motion.button>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {selectedPhoto !== null && (
+          <motion.div
+            className="fashion-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedPhoto(null)}
+          >
+            <button
+              type="button"
+              className="fashion-lightbox-close"
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Close image"
+            >
+              ×
+            </button>
+
+            <button
+              type="button"
+              className="fashion-lightbox-arrow"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedPhoto(
+                  (selectedPhoto - 1 + shoot.photos.length) %
+                  shoot.photos.length
+                );
+              }}
+              aria-label="Previous image"
+            >
+              ←
+            </button>
+
+            <img
+              src={shoot.photos[selectedPhoto]}
+              alt={`${shoot.title} photograph ${selectedPhoto + 1}`}
+              onClick={(event) => event.stopPropagation()}
+            />
+
+            <button
+              type="button"
+              className="fashion-lightbox-arrow"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedPhoto(
+                  (selectedPhoto + 1) % shoot.photos.length
+                );
+              }}
+              aria-label="Next image"
+            >
+              →
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.section>
+  );
+}
+
+
 export default function ProjectPage({ project, onBack }) {
+  const [selectedShoot, setSelectedShoot] = useState(null);
+
   if (!project) return null;
 
   return (
     <main className={`project-page layout-${project.layout || 'default'}`}>
-      <button className="project-back-button" onClick={onBack}>
-        <ArrowLeft size={18} />
-        <span>BACK TO WORK</span>
-      </button>
-
-      <section className="project-page-hero">
-        <p className="eyebrow">SELECTED WORK / PROJECT</p>
-        <h1>{project.title}</h1>
-
-        {project.description && (
-          <p className="project-page-description">
-            {project.description}
-          </p>
-        )}
-
-        {project.image && (
-          <img
-            className="project-page-cover"
-            src={project.image}
-            alt={project.title}
+      <AnimatePresence mode="wait" initial={false}>
+        {selectedShoot ? (
+          <FashionShootPage
+            key={selectedShoot.id}
+            shoot={selectedShoot}
+            onBack={() => setSelectedShoot(null)}
           />
-        )}
-      </section>
+        ) : (
+          <motion.div
+            key="project-overview"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <button className="project-back-button" onClick={onBack}>
+              <ArrowLeft size={18} />
+              <span>BACK TO WORK</span>
+            </button>
 
-      {project.layout === 'small-events-gallery' ? (
-  <SmallEventsLayout project={project} />
-) : project.layout === 'photo-trail' ? (
-  <PhotoGallery
-    photos={project.events?.flatMap(event => event.photos || []) || []}
-  />
-) : project.layout === 'college-events' ? (
-  <CollegeEventsLayout project={project} />
-) : (
-  <MediaSections project={project} />
-)}
+            <section className="project-page-hero">
+              <p className="eyebrow">SELECTED WORK / PROJECT</p>
+              <h1>{project.title}</h1>
+
+              {project.description && (
+                <p className="project-page-description">
+                  {project.description}
+                </p>
+              )}
+
+              {project.image && (
+                <img
+                  className="project-page-cover"
+                  src={project.image}
+                  alt={project.title}
+                />
+              )}
+            </section>
+
+            {project.layout === 'fashion-3d' ? (
+              <>
+                <Fashion3DGallery
+                  shoots={project.shoots || []}
+                  onSelectShoot={setSelectedShoot}
+                />
+
+                {project.reels?.length > 0 && (
+                  <section className="project-media-section">
+                    <div className="project-section-heading">
+                      <p className="eyebrow">VERTICAL STORIES</p>
+                      <h2>Reels &amp; short films<span>.</span></h2>
+                    </div>
+                    <VideoGallery items={project.reels} vertical />
+                  </section>
+                )}
+
+                {project.videos?.length > 0 && (
+                  <section className="project-media-section">
+                    <div className="project-section-heading">
+                      <p className="eyebrow">MOVING PICTURES</p>
+                      <h2>Watch the film<span>.</span></h2>
+                    </div>
+                    <VideoGallery items={project.videos} />
+                  </section>
+                )}
+              </>
+            ) : project.layout === 'small-events-gallery' ? (
+              <SmallEventsLayout project={project} />
+            ) : project.layout === 'photo-trail' ? (
+              <PhotoGallery
+                photos={
+                  project.events?.flatMap(event => event.photos || []) || []
+                }
+              />
+            ) : project.layout === 'college-events' ? (
+              <CollegeEventsLayout project={project} />
+            ) : (
+              <MediaSections project={project} />
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
-

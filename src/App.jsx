@@ -1,3 +1,4 @@
+import Admin from './Admin';
 import GlobalCursor from './components/GlobalCursor';
 import ReelsSection from './components/ReelsSection';
 import React, { useState, useEffect } from 'react';
@@ -17,6 +18,7 @@ import Cursor from './components/Cursor';
 import ProjectCard from './components/ProjectCard';
 import ProjectPage from './ProjectPage';
 import { projects, services } from './data';
+import { loadPortfolioContent } from './lib/portfolioContent';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -349,6 +351,11 @@ function PullCord({ darkMode, onToggle }) {
 // MAIN APP
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [portfolioProjects, setPortfolioProjects] = useState(projects);
+
+useEffect(() => {
+  loadPortfolioContent(projects).then(setPortfolioProjects);
+}, []);
   const [showAboutPage, setShowAboutPage] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
@@ -422,22 +429,22 @@ export default function App() {
   };
 
   // PROJECT FILTERS
-  const filtered =
-    activeFilter === 'ALL WORK'
-      ? projects
-      : projects.filter(
-          project =>
-            project.type === activeFilter ||
-            (
-              activeFilter === 'FILM' &&
-              project.type === 'CINEMATOGRAPHY'
-            )
-        );
+ const filtered =
+  activeFilter === 'ALL WORK'
+    ? portfolioProjects
+    : portfolioProjects.filter(
+        p =>
+          p.type === activeFilter ||
+          (activeFilter === 'FILM' &&
+            p.type === 'CINEMATOGRAPHY')
+      );
 
   const visibleProjects = showAllProjects
     ? filtered
     : filtered.slice(0, 6);
-
+if (window.location.pathname === '/admin') {
+  return <Admin />;
+}
   return (
     <div className={`site-shell ${darkMode ? 'dark-theme' : 'light-theme'}`}>
       <Cursor />
