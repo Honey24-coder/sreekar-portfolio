@@ -3618,20 +3618,15 @@ html:not(.dark) .photo-trail-grid {
 /* MODEL & FASHION — 3D PHOTO GALLERY */
 
 .fashion-3d-gallery {
-  padding: 90px 0 110px;
+  width: 100%;
+  padding: 90px 0 100px;
   overflow: hidden;
-  background: #080808;
+  position: relative;
 }
 
 .fashion-3d-heading {
   text-align: center;
-  margin-bottom: 55px;
-}
-
-.fashion-3d-heading h2 {
-  font-size: clamp(35px, 5vw, 64px);
-  letter-spacing: -0.055em;
-  margin: 15px 0;
+  margin-bottom: 45px;
 }
 
 .fashion-3d-heading h2 span {
@@ -3639,18 +3634,22 @@ html:not(.dark) .photo-trail-grid {
 }
 
 .fashion-3d-heading > p:last-child {
-  color: rgba(255,255,255,.5);
+  color: rgba(255, 255, 255, .5);
   font-size: 13px;
 }
 
-
 .fashion-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  overflow: hidden;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-
 
 .fashion-3d-card {
   position: absolute;
@@ -3659,15 +3658,16 @@ html:not(.dark) .photo-trail-grid {
   width: clamp(190px, 25vw, 300px);
   aspect-ratio: 3 / 4;
   padding: 0;
-  border: 1px solid rgba(255,255,255,.16);
+  border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 9px;
   overflow: hidden;
   background: #171717;
   cursor: pointer;
   transform-style: preserve-3d;
-  box-shadow: 0 25px 70px rgba(0,0,0,.55);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .55);
   margin-left: calc(clamp(190px, 25vw, 300px) / -2);
   margin-top: calc(clamp(190px, 25vw, 300px) * -2 / 3);
+  will-change: transform, opacity;
 }
 
 .fashion-3d-card img {
@@ -3683,10 +3683,10 @@ html:not(.dark) .photo-trail-grid {
 }
 
 .fashion-3d-card.is-active {
-  border-color: rgba(255,255,255,.4);
+  border-color: rgba(255, 255, 255, .4);
   box-shadow:
-    0 0 35px rgba(255,255,255,.08),
-    0 30px 90px rgba(0,0,0,.7);
+    0 0 35px rgba(255, 255, 255, .08),
+    0 30px 90px rgba(0, 0, 0, .7);
 }
 
 .fashion-3d-card-number {
@@ -3713,7 +3713,7 @@ html:not(.dark) .photo-trail-grid {
 .fashion-3d-controls button {
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255, 255, 255, .25);
   border-radius: 50%;
   background: transparent;
   color: white;
@@ -3730,6 +3730,8 @@ html:not(.dark) .photo-trail-grid {
 .fashion-3d-separator {
   opacity: .4;
 }
+
+/* TABLET AND MOBILE */
 
 @media (max-width: 768px) {
   .fashion-3d-gallery {
@@ -3764,123 +3766,5 @@ html:not(.dark) .photo-trail-grid {
     width: 175px;
     margin-left: -87.5px;
     margin-top: -116px;
-  }
-}
-
-/* INDIVIDUAL MODEL GALLERY */
-
-.fashion-shoot-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  width: 100%;
-  max-width: 1400px;
-  margin: 45px auto;
-}
-
-.fashion-shoot-photo {
-  position: relative;
-  width: 100%;
-  height: 380px;
-  padding: 0;
-  overflow: hidden;
-  border: none;
-  border-radius: 5px;
-  background: #171717;
-  cursor: pointer;
-}
-
-.fashion-shoot-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.6s ease;
-}
-
-.fashion-shoot-photo:hover img {
-  transform: scale(1.05);
-}
-
-.fashion-shoot-photo span {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  color: white;
-  font-size: 12px;
-}
-
-@media (max-width: 900px) {
-  .fashion-shoot-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .fashion-shoot-photo {
-    height: 320px;
-  }
-}
-
-@media (max-width: 500px) {
-  .fashion-shoot-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .fashion-shoot-photo {
-    height: 230px;
-  }
-}
-
-/* FASHION SHOOT BACK BUTTON */
-
-.fashion-shoot-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  width: 100%;
-  margin-bottom: 65px;
-}
-
-.fashion-shoot-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 13px 20px;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 3px;
-  color: #fff;
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.fashion-shoot-back:hover {
-  background: #d5ff45;
-  color: #080808;
-  border-color: #d5ff45;
-}
-
-.fashion-shoot-label {
-  color: rgba(255,255,255,0.5);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-}
-
-.fashion-shoot-page {
-  padding: 50px 5.5% 100px;
-  min-height: 100vh;
-}
-
-@media (max-width: 600px) {
-  .fashion-shoot-topbar {
-    align-items: flex-start;
-    flex-direction: column;
-    margin-bottom: 45px;
   }
 }

@@ -168,7 +168,7 @@ function Fashion3DGallery({ shoots = [], onSelectShoot }) {
               }}
               initial={false}
               animate={{
-                x: `${offset * 72}%`,
+                x: `${offset * 110}%`,
                 scale: isActive ? 1 : Math.max(0.72, 0.88 - distance * 0.06),
                 rotateY: offset * -18,
                 z: isActive ? 50 : -distance * 60,
